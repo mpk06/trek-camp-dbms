@@ -2,7 +2,7 @@
 USE treks_camps_db;
 
 -- 1. List all upcoming treks with available slots
-SELECT * FROM Available_TrekInstances;
+SELECT * FROM TrekInstances;
 
 -- 2. Search treks by difficulty and date range
 CALL GetAvailableTreks('2026-05-01', '2026-12-31', 'Moderate');

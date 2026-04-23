@@ -296,7 +296,7 @@ CREATE PROCEDURE GetAvailableTreks(
     IN p_Difficulty VARCHAR(20)
 )
 BEGIN
-    SELECT * FROM Available_TrekInstances
+    SELECT * FROM TrekInstances
     WHERE StartDate BETWEEN p_StartDate AND p_EndDate
       AND (p_Difficulty = '' OR Difficulty_Level = p_Difficulty);
 END$$

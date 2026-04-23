@@ -26,9 +26,9 @@ def fix_old_mybookings():
     return redirect(url_for('my_bookings'))
 
 
-@app.route('/trek_details.html')
-def fix_old_trekdetails():
-    return redirect(url_for('trek_detail', instance_id='INS001'))
+# @app.route('/trek_details.html')
+# def fix_old_trekdetails():
+ #   return redirect(url_for('trek_detail', instance_id='INS001'))
 
 
 @app.route('/')
@@ -37,7 +37,7 @@ def index():
         conn = get_db_connection()
         cursor = conn.cursor(dictionary=True)
         cursor.execute(
-            'SELECT * FROM Available_TrekInstances ORDER BY StartDate LIMIT 8;')
+            'SELECT * FROM TrekInstance ORDER BY StartDate LIMIT 8;')
         treks = cursor.fetchall()
     except Error as e:
         treks = []
@@ -54,19 +54,34 @@ def treks():
     try:
         conn = get_db_connection()
         cursor = conn.cursor(dictionary=True)
+
         if difficulty:
             cursor.execute(
-                'SELECT * FROM Available_TrekInstances WHERE Difficulty_Level = %s ORDER BY StartDate;', (difficulty,))
+                'SELECT ti.*, t.Trek_Name, t.Price, t.Difficulty_Level, t.Duration_Days '
+                'FROM TrekInstance ti '
+                'JOIN Trek t ON ti.TrekID = t.TrekID '
+                'WHERE t.Difficulty_Level = %s '
+                'ORDER BY ti.StartDate;',
+                (difficulty,)
+            )
         else:
             cursor.execute(
-                'SELECT * FROM Available_TrekInstances ORDER BY StartDate;')
+                'SELECT ti.*, t.Trek_Name, t.Price, t.Difficulty_Level, t.Duration_Days '
+                'FROM TrekInstance ti '
+                'JOIN Trek t ON ti.TrekID = t.TrekID '
+                'ORDER BY ti.StartDate;'
+            )
+
         treks = cursor.fetchall()
+
     except Error as e:
         treks = []
         print('DB error:', e)
+
     finally:
         cursor.close()
         conn.close()
+
     return render_template('treks.html', treks=treks, selected_difficulty=difficulty)
 
 
@@ -223,3 +238,9 @@ def login():
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)
+
+
+@app.route('/trek_detail.html')
+def trek_detail_html():
+    instance_id = request.args.get('id')
+    return trek_detail(instance_id)

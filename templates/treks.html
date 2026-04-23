@@ -841,7 +841,7 @@
                 4.9 Rating
               </span>
             </div>
-            <a href="/trek_details" class="btn-slide-cta">
+            <a href="/trek/INS001" class="btn-slide-cta">
               View Trek
               <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <line x1="5" y1="12" x2="19" y2="12" />
@@ -884,7 +884,7 @@
                 4.8 Rating
               </span>
             </div>
-            <a href="#" class="btn-slide-cta">
+            <a href="/trek/INS001" class="btn-slide-cta">
               View Trek
               <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <line x1="5" y1="12" x2="19" y2="12" />
@@ -927,7 +927,7 @@
                 4.7 Rating
               </span>
             </div>
-            <a href="#" class="btn-slide-cta">
+            <a href="/trek/INS001" class="btn-slide-cta">
               View Trek
               <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <line x1="5" y1="12" x2="19" y2="12" />
@@ -1002,546 +1002,51 @@
       <!-- TREK CARDS GRID -->
       <div class="row g-4" id="treksGrid">
 
-        <!-- Card 1 -->
-        <div class="col-md-6 col-lg-4 trek-card-wrap" data-difficulty="Moderate" data-region="Uttarakhand"
-          data-price="8500" data-duration="6" data-rating="4.9">
+        {% for trek in treks %}
+        <div class="col-md-6 col-lg-4 trek-card-wrap">
+
           <div class="trek-card">
             <div class="card-img-wrap">
-              <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=75" alt="Kedarkantha Trek">
-              <span class="card-badge-diff diff-moderate">Moderate</span>
-              <button class="card-wishlist" onclick="toggleWish(this)">
-                <svg width="14" height="14" fill="none" stroke="#555" stroke-width="2" viewBox="0 0 24 24">
-                  <path
-                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-                </svg>
-              </button>
-              <div class="card-rating">
-                <svg width="11" height="11" fill="#f59e0b" viewBox="0 0 24 24">
-                  <polygon
-                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                </svg>
-                4.9
-              </div>
+              <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=75">
+
+              <span class="card-badge-diff">
+                {{ trek.Difficulty_Level }}
+              </span>
             </div>
+
             <div class="card-body-inner">
               <div class="card-location">
-                <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
-                  <circle cx="12" cy="9" r="2.5" />
-                </svg>
-                Uttarakhand
+                {{ trek.Location if trek.Location else "India" }}
               </div>
-              <h3 class="card-title">Kedarkantha Trek</h3>
-              <div class="avail-pill avail-yellow">
-                <div class="avail-dot" style="background:#f59e0b;"></div>
-                Only 6 spots left
-              </div>
+
+              <h3 class="card-title">
+                {{ trek.Trek_Name }}
+              </h3>
+
               <div class="card-stats">
                 <span class="card-stat">
-                  <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="10" />
-                    <polyline points="12 6 12 12 16 14" />
-                  </svg>
-                  6 Days
-                </span>
-                <span class="card-stat">
-                  <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path d="M3 17l6-6 4 4 8-8" />
-                  </svg>
-                  3,810 m
-                </span>
-                <span class="card-stat">
-                  <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                    <circle cx="9" cy="7" r="4" />
-                  </svg>
-                  Max 18
+                  {{ trek.Duration_Days }} Days
                 </span>
               </div>
+
               <div class="card-footer-inner">
                 <div class="card-price">
                   <span class="price-from">From</span>
-                  <span class="price-val">₹8,500</span>
+                  <span class="price-val">₹{{ trek.Price }}</span>
                 </div>
-                <a href="/trek_detail" class="btn-card-book">View & Book</a>
+
+                <!-- 🔥 IMPORTANT LINE -->
+                <a href="/trek/{{ trek.InstanceID }}" class="btn-card-book">
+                  View & Book
+                </a>
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- Card 2 -->
-        <div class="col-md-6 col-lg-4 trek-card-wrap" data-difficulty="Easy" data-region="Uttarakhand"
-          data-price="11500" data-duration="7" data-rating="4.8">
-          <div class="trek-card">
-            <div class="card-img-wrap">
-              <img src="https://images.unsplash.com/photo-1518623489648-a173ef7824f3?w=600&q=75"
-                alt="Valley of Flowers">
-              <span class="card-badge-diff diff-easy">Easy</span>
-              <button class="card-wishlist" onclick="toggleWish(this)">
-                <svg width="14" height="14" fill="none" stroke="#555" stroke-width="2" viewBox="0 0 24 24">
-                  <path
-                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-                </svg>
-              </button>
-              <div class="card-rating">
-                <svg width="11" height="11" fill="#f59e0b" viewBox="0 0 24 24">
-                  <polygon
-                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                </svg>
-                4.8
-              </div>
-            </div>
-            <div class="card-body-inner">
-              <div class="card-location">
-                <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
-                  <circle cx="12" cy="9" r="2.5" />
-                </svg>
-                Uttarakhand
-              </div>
-              <h3 class="card-title">Valley of Flowers</h3>
-              <div class="avail-pill avail-green">
-                <div class="avail-dot" style="background:#16a34a;"></div>
-                Slots available
-              </div>
-              <div class="card-stats">
-                <span class="card-stat">
-                  <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="10" />
-                    <polyline points="12 6 12 12 16 14" />
-                  </svg>
-                  7 Days
-                </span>
-                <span class="card-stat">
-                  <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path d="M3 17l6-6 4 4 8-8" />
-                  </svg>
-                  3,658 m
-                </span>
-                <span class="card-stat">
-                  <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                    <circle cx="9" cy="7" r="4" />
-                  </svg>
-                  Max 20
-                </span>
-              </div>
-              <div class="card-footer-inner">
-                <div class="card-price">
-                  <span class="price-from">From</span>
-                  <span class="price-val">₹11,500</span>
-                </div>
-                <a href="#" class="btn-card-book">View & Book</a>
-              </div>
-            </div>
-          </div>
         </div>
+        {% endfor %}
 
-        <!-- Card 3 -->
-        <div class="col-md-6 col-lg-4 trek-card-wrap" data-difficulty="Difficult" data-region="Himachal Pradesh"
-          data-price="9800" data-duration="5" data-rating="4.7">
-          <div class="trek-card">
-            <div class="card-img-wrap">
-              <img src="https://images.unsplash.com/photo-1516912481808-3406841bd33c?w=600&q=75" alt="Hampta Pass">
-              <span class="card-badge-diff diff-difficult">Difficult</span>
-              <button class="card-wishlist" onclick="toggleWish(this)">
-                <svg width="14" height="14" fill="none" stroke="#555" stroke-width="2" viewBox="0 0 24 24">
-                  <path
-                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-                </svg>
-              </button>
-              <div class="card-rating">
-                <svg width="11" height="11" fill="#f59e0b" viewBox="0 0 24 24">
-                  <polygon
-                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                </svg>
-                4.7
-              </div>
-            </div>
-            <div class="card-body-inner">
-              <div class="card-location">
-                <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
-                  <circle cx="12" cy="9" r="2.5" />
-                </svg>
-                Himachal Pradesh
-              </div>
-              <h3 class="card-title">Hampta Pass</h3>
-              <div class="avail-pill avail-yellow">
-                <div class="avail-dot" style="background:#f59e0b;"></div>
-                8 spots left
-              </div>
-              <div class="card-stats">
-                <span class="card-stat">
-                  <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="10" />
-                    <polyline points="12 6 12 12 16 14" />
-                  </svg>
-                  5 Days
-                </span>
-                <span class="card-stat">
-                  <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path d="M3 17l6-6 4 4 8-8" />
-                  </svg>
-                  4,270 m
-                </span>
-                <span class="card-stat">
-                  <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                    <circle cx="9" cy="7" r="4" />
-                  </svg>
-                  Max 15
-                </span>
-              </div>
-              <div class="card-footer-inner">
-                <div class="card-price">
-                  <span class="price-from">From</span>
-                  <span class="price-val">₹9,800</span>
-                </div>
-                <a href="#" class="btn-card-book">View & Book</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 4 -->
-        <div class="col-md-6 col-lg-4 trek-card-wrap" data-difficulty="Moderate" data-region="Uttarakhand"
-          data-price="7500" data-duration="4" data-rating="4.6">
-          <div class="trek-card">
-            <div class="card-img-wrap">
-              <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=75"
-                alt="Chopta Chandrashila">
-              <span class="card-badge-diff diff-moderate">Moderate</span>
-              <button class="card-wishlist" onclick="toggleWish(this)">
-                <svg width="14" height="14" fill="none" stroke="#555" stroke-width="2" viewBox="0 0 24 24">
-                  <path
-                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-                </svg>
-              </button>
-              <div class="card-rating">
-                <svg width="11" height="11" fill="#f59e0b" viewBox="0 0 24 24">
-                  <polygon
-                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                </svg>
-                4.6
-              </div>
-            </div>
-            <div class="card-body-inner">
-              <div class="card-location">
-                <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
-                  <circle cx="12" cy="9" r="2.5" />
-                </svg>
-                Uttarakhand
-              </div>
-              <h3 class="card-title">Chopta Chandrashila</h3>
-              <div class="avail-pill avail-green">
-                <div class="avail-dot" style="background:#16a34a;"></div>
-                Slots available
-              </div>
-              <div class="card-stats">
-                <span class="card-stat">
-                  <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="10" />
-                    <polyline points="12 6 12 12 16 14" />
-                  </svg>
-                  4 Days
-                </span>
-                <span class="card-stat">
-                  <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path d="M3 17l6-6 4 4 8-8" />
-                  </svg>
-                  4,000 m
-                </span>
-                <span class="card-stat">
-                  <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                    <circle cx="9" cy="7" r="4" />
-                  </svg>
-                  Max 20
-                </span>
-              </div>
-              <div class="card-footer-inner">
-                <div class="card-price">
-                  <span class="price-from">From</span>
-                  <span class="price-val">₹7,500</span>
-                </div>
-                <a href="#" class="btn-card-book">View & Book</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 5 -->
-        <div class="col-md-6 col-lg-4 trek-card-wrap" data-difficulty="Difficult" data-region="Jammu & Kashmir"
-          data-price="18500" data-duration="9" data-rating="4.9">
-          <div class="trek-card">
-            <div class="card-img-wrap">
-              <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=600&q=75"
-                alt="Kashmir Great Lakes">
-              <span class="card-badge-diff diff-difficult">Difficult</span>
-              <button class="card-wishlist" onclick="toggleWish(this)">
-                <svg width="14" height="14" fill="none" stroke="#555" stroke-width="2" viewBox="0 0 24 24">
-                  <path
-                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-                </svg>
-              </button>
-              <div class="card-rating">
-                <svg width="11" height="11" fill="#f59e0b" viewBox="0 0 24 24">
-                  <polygon
-                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                </svg>
-                4.9
-              </div>
-            </div>
-            <div class="card-body-inner">
-              <div class="card-location">
-                <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
-                  <circle cx="12" cy="9" r="2.5" />
-                </svg>
-                Jammu & Kashmir
-              </div>
-              <h3 class="card-title">Kashmir Great Lakes</h3>
-              <div class="avail-pill avail-red">
-                <div class="avail-dot" style="background:#dc2626;"></div>
-                Almost full · 3 left
-              </div>
-              <div class="card-stats">
-                <span class="card-stat">
-                  <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="10" />
-                    <polyline points="12 6 12 12 16 14" />
-                  </svg>
-                  9 Days
-                </span>
-                <span class="card-stat">
-                  <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path d="M3 17l6-6 4 4 8-8" />
-                  </svg>
-                  4,191 m
-                </span>
-                <span class="card-stat">
-                  <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                    <circle cx="9" cy="7" r="4" />
-                  </svg>
-                  Max 12
-                </span>
-              </div>
-              <div class="card-footer-inner">
-                <div class="card-price">
-                  <span class="price-from">From</span>
-                  <span class="price-val">₹18,500</span>
-                </div>
-                <a href="#" class="btn-card-book">View & Book</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 6 -->
-        <div class="col-md-6 col-lg-4 trek-card-wrap" data-difficulty="Easy" data-region="Himachal Pradesh"
-          data-price="6200" data-duration="3" data-rating="4.5">
-          <div class="trek-card">
-            <div class="card-img-wrap">
-              <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=600&q=75" alt="Triund Trek">
-              <span class="card-badge-diff diff-easy">Easy</span>
-              <button class="card-wishlist" onclick="toggleWish(this)">
-                <svg width="14" height="14" fill="none" stroke="#555" stroke-width="2" viewBox="0 0 24 24">
-                  <path
-                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-                </svg>
-              </button>
-              <div class="card-rating">
-                <svg width="11" height="11" fill="#f59e0b" viewBox="0 0 24 24">
-                  <polygon
-                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                </svg>
-                4.5
-              </div>
-            </div>
-            <div class="card-body-inner">
-              <div class="card-location">
-                <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
-                  <circle cx="12" cy="9" r="2.5" />
-                </svg>
-                Himachal Pradesh
-              </div>
-              <h3 class="card-title">Triund Trek</h3>
-              <div class="avail-pill avail-green">
-                <div class="avail-dot" style="background:#16a34a;"></div>
-                Slots available
-              </div>
-              <div class="card-stats">
-                <span class="card-stat">
-                  <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="10" />
-                    <polyline points="12 6 12 12 16 14" />
-                  </svg>
-                  3 Days
-                </span>
-                <span class="card-stat">
-                  <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path d="M3 17l6-6 4 4 8-8" />
-                  </svg>
-                  2,828 m
-                </span>
-                <span class="card-stat">
-                  <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                    <circle cx="9" cy="7" r="4" />
-                  </svg>
-                  Max 25
-                </span>
-              </div>
-              <div class="card-footer-inner">
-                <div class="card-price">
-                  <span class="price-from">From</span>
-                  <span class="price-val">₹6,200</span>
-                </div>
-                <a href="#" class="btn-card-book">View & Book</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 7 -->
-        <div class="col-md-6 col-lg-4 trek-card-wrap" data-difficulty="Extreme" data-region="Sikkim" data-price="32000"
-          data-duration="12" data-rating="5.0">
-          <div class="trek-card">
-            <div class="card-img-wrap">
-              <img src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?w=600&q=75" alt="Goecha La Trek">
-              <span class="card-badge-diff diff-extreme">Extreme</span>
-              <button class="card-wishlist" onclick="toggleWish(this)">
-                <svg width="14" height="14" fill="none" stroke="#555" stroke-width="2" viewBox="0 0 24 24">
-                  <path
-                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-                </svg>
-              </button>
-              <div class="card-rating">
-                <svg width="11" height="11" fill="#f59e0b" viewBox="0 0 24 24">
-                  <polygon
-                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                </svg>
-                5.0
-              </div>
-            </div>
-            <div class="card-body-inner">
-              <div class="card-location">
-                <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
-                  <circle cx="12" cy="9" r="2.5" />
-                </svg>
-                Sikkim
-              </div>
-              <h3 class="card-title">Goecha La Trek</h3>
-              <div class="avail-pill avail-yellow">
-                <div class="avail-dot" style="background:#f59e0b;"></div>
-                5 spots left
-              </div>
-              <div class="card-stats">
-                <span class="card-stat">
-                  <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="10" />
-                    <polyline points="12 6 12 12 16 14" />
-                  </svg>
-                  12 Days
-                </span>
-                <span class="card-stat">
-                  <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path d="M3 17l6-6 4 4 8-8" />
-                  </svg>
-                  4,940 m
-                </span>
-                <span class="card-stat">
-                  <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                    <circle cx="9" cy="7" r="4" />
-                  </svg>
-                  Max 10
-                </span>
-              </div>
-              <div class="card-footer-inner">
-                <div class="card-price">
-                  <span class="price-from">From</span>
-                  <span class="price-val">₹32,000</span>
-                </div>
-                <a href="#" class="btn-card-book">View & Book</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 8 -->
-        <div class="col-md-6 col-lg-4 trek-card-wrap" data-difficulty="Moderate" data-region="Uttarakhand"
-          data-price="13500" data-duration="8" data-rating="4.7">
-          <div class="trek-card">
-            <div class="card-img-wrap">
-              <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=600&q=75" alt="Roopkund Trek">
-              <span class="card-badge-diff diff-moderate">Moderate</span>
-              <button class="card-wishlist" onclick="toggleWish(this)">
-                <svg width="14" height="14" fill="none" stroke="#555" stroke-width="2" viewBox="0 0 24 24">
-                  <path
-                    d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-                </svg>
-              </button>
-              <div class="card-rating">
-                <svg width="11" height="11" fill="#f59e0b" viewBox="0 0 24 24">
-                  <polygon
-                    points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                </svg>
-                4.7
-              </div>
-            </div>
-            <div class="card-body-inner">
-              <div class="card-location">
-                <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
-                  <circle cx="12" cy="9" r="2.5" />
-                </svg>
-                Uttarakhand
-              </div>
-              <h3 class="card-title">Roopkund Trek</h3>
-              <div class="avail-pill avail-green">
-                <div class="avail-dot" style="background:#16a34a;"></div>
-                Slots available
-              </div>
-              <div class="card-stats">
-                <span class="card-stat">
-                  <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="10" />
-                    <polyline points="12 6 12 12 16 14" />
-                  </svg>
-                  8 Days
-                </span>
-                <span class="card-stat">
-                  <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path d="M3 17l6-6 4 4 8-8" />
-                  </svg>
-                  5,029 m
-                </span>
-                <span class="card-stat">
-                  <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-                    <circle cx="9" cy="7" r="4" />
-                  </svg>
-                  Max 15
-                </span>
-              </div>
-              <div class="card-footer-inner">
-                <div class="card-price">
-                  <span class="price-from">From</span>
-                  <span class="price-val">₹13,500</span>
-                </div>
-                <a href="#" class="btn-card-book">View & Book</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div><!-- /treksGrid -->
+      </div>
 
       <!-- EMPTY STATE -->
       <div class="empty-state" id="emptyState">
